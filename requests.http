@@ -1,0 +1,43 @@
+### Run the app first: ./mvnw spring-boot:run
+### Use an HTTP client such as IntelliJ HTTP Client or VS Code REST Client.
+@baseUrl = http://localhost:8080
+@studentId = 1
+
+### Create a student (201). Set studentId above to the returned id.
+POST {{baseUrl}}/api/students
+Content-Type: application/json
+
+{
+  "name": "Nikhil Verma",
+  "email": "nikhil@example.com",
+  "course": "Java and Spring Boot"
+}
+
+### List students (200)
+GET {{baseUrl}}/api/students
+
+### Get one student (200, or 404 if missing)
+GET {{baseUrl}}/api/students/{{studentId}}
+
+### Update a student (200)
+PUT {{baseUrl}}/api/students/{{studentId}}
+Content-Type: application/json
+
+{
+  "name": "Nikhil Verma",
+  "email": "nikhil@example.com",
+  "course": "Advanced Java"
+}
+
+### Invalid data (400)
+POST {{baseUrl}}/api/students
+Content-Type: application/json
+
+{
+  "name": "",
+  "email": "invalid-email",
+  "course": ""
+}
+
+### Delete a student (204)
+DELETE {{baseUrl}}/api/students/{{studentId}}
